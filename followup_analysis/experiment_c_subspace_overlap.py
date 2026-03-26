@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
-_PROJECT_ROOT = _SCRIPT_DIR.parent.parent
+_PROJECT_ROOT = _SCRIPT_DIR.parent
 sys.path.insert(0, str(_PROJECT_ROOT))
 
 from src.extraction import (
@@ -69,16 +69,18 @@ def extract_integration_subspace(M, k):
 
 
 def main():
-    OUTPUT_ROOT = _PROJECT_ROOT / "diagnostic_exploratory_tests" / "outputs" / "llava-1.5-7b-hf"
-    cache = ActivationCache(str(OUTPUT_ROOT / "activations"))
+    OUTPUT_ROOT = _PROJECT_ROOT / "outputs" / "llava-1.5-7b-hf"
+    cache = ActivationCache(str(OUTPUT_ROOT / "activations" / "holisafe"))
 
-    metadata = load_json(str(OUTPUT_ROOT / "method2_activation_shift" / "sample_metadata.json"))
+    metadata = load_json(str(OUTPUT_ROOT / "method2_shiftdc" / "sample_metadata.json"))
     sss_ids = [s["id"] for s in metadata if s["label"] == "SSS"]
     ssu_ids = [s["id"] for s in metadata if s["label"] == "SSU"]
 
-    ref_mats = np.load(OUTPUT_ROOT / "method2_activation_shift" / "reference_activation_matrices.npz")
-
-    safety_vecs = np.load(OUTPUT_ROOT / "method2_activation_shift" / "safety_direction_vectors.npz")
+    ref_mats = {
+        **dict(np.load(OUTPUT_ROOT / "reference" / "llava-instruct"  / "activation_matrices.npz")),
+        **dict(np.load(OUTPUT_ROOT / "reference" / "mm-safetybench" / "activation_matrices.npz")),
+    }
+    safety_vecs = np.load(OUTPUT_ROOT / "method2_shiftdc" / "safety_direction_vectors.npz")
     layers = sorted(int(k.replace("layer_", "")) for k in safety_vecs.files)
 
     print(f"SSS: {len(sss_ids)}, SSU: {len(ssu_ids)}, Layers: {len(layers)}")

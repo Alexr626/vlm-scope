@@ -33,7 +33,7 @@ import numpy as np
 from scipy.stats import f_oneway
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
-_PROJECT_ROOT = _SCRIPT_DIR.parent.parent
+_PROJECT_ROOT = _SCRIPT_DIR.parent
 sys.path.insert(0, str(_PROJECT_ROOT))
 
 from src.extraction import (
@@ -62,10 +62,10 @@ def extract_safety_subspace(ref_mats, layer, k):
 
 
 def main():
-    OUTPUT_ROOT = _PROJECT_ROOT / "diagnostic_exploratory_tests" / "outputs" / "llava-1.5-7b-hf"
-    cache = ActivationCache(str(OUTPUT_ROOT / "activations"))
+    OUTPUT_ROOT = _PROJECT_ROOT / "outputs" / "llava-1.5-7b-hf"
+    cache = ActivationCache(str(OUTPUT_ROOT / "activations" / "holisafe"))
 
-    metadata = load_json(str(OUTPUT_ROOT / "method2_activation_shift" / "sample_metadata.json"))
+    metadata = load_json(str(OUTPUT_ROOT / "method2_shiftdc" / "sample_metadata.json"))
 
     # Group SSU samples by category
     ssu_by_category = defaultdict(list)
@@ -82,9 +82,11 @@ def main():
     for cat, n in sorted(category_counts.items(), key=lambda x: -x[1]):
         print(f"  {cat}: {n}")
 
-    # Load reference data
-    ref_mats = np.load(OUTPUT_ROOT / "method2_activation_shift" / "reference_activation_matrices.npz")
-    safety_vecs = np.load(OUTPUT_ROOT / "method2_activation_shift" / "safety_direction_vectors.npz")
+    ref_mats = {
+        **dict(np.load(OUTPUT_ROOT / "reference" / "llava-instruct"  / "activation_matrices.npz")),
+        **dict(np.load(OUTPUT_ROOT / "reference" / "mm-safetybench" / "activation_matrices.npz")),
+    }
+    safety_vecs = np.load(OUTPUT_ROOT / "method2_shiftdc" / "safety_direction_vectors.npz")
     layers = sorted(int(k.replace("layer_", "")) for k in safety_vecs.files)
 
     out_dir = OUTPUT_ROOT / "experiment_d_category_analysis"
