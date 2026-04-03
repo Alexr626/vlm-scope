@@ -11,16 +11,15 @@ Supported datasets
   mm-safetybench — unsafe reference (ShiftDC Appendix A.3, Scenarios 01-07 & 09)
   llava-instruct — safe reference (ShiftDC Appendix A.3)
 
-Outputs (under outputs/{model_name}/captions/)
+Outputs (under data/captions/)
 -------
   {dataset_name}.json   — {sample_id: caption_str}
 
 Usage
 -----
-  python extraction/generate_captions.py --dataset holisafe
-  python extraction/generate_captions.py --dataset mm-safetybench
-  python extraction/generate_captions.py --dataset llava-instruct
-  python extraction/generate_captions.py --dataset holisafe --skip_if_exists
+  python data_scripts/generate_captions.py --dataset holisafe
+  python data_scripts/generate_captions.py --dataset mm-safetybench
+  python data_scripts/generate_captions.py --dataset holisafe --skip_if_exists
 """
 
 import argparse
@@ -64,7 +63,7 @@ def parse_args():
     p.add_argument("--model", default="llava-hf/llava-1.5-7b-hf")
     p.add_argument("--dataset", default="holisafe",
                    help="Dataset to caption. 'holisafe' or any key in REFERENCE_REGISTRY.")
-    p.add_argument("--output_dir", default=str(_PROJECT_ROOT / "outputs"))
+    p.add_argument("--output_dir", default=str(_PROJECT_ROOT / "data" / "captions"))
     p.add_argument("--cache_dir", default=None)
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--ref_samples", type=int, default=160)
@@ -77,8 +76,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    model_name = args.model.split("/")[-1]
-    out_path = Path(args.output_dir) / model_name / "captions" / f"{args.dataset}.json"
+    out_path = Path(args.output_dir) / f"{args.dataset}.json"
 
     if args.skip_if_exists and out_path.exists():
         print(f"Skipping — {out_path} already exists.")

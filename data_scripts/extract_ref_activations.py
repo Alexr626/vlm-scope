@@ -18,19 +18,16 @@ Prerequisites
   1. generate_captions.py --dataset mm-safetybench
   2. generate_captions.py --dataset llava-instruct
 
-Outputs (under outputs/{model_name}/reference/)
+Outputs (under data/reference/ by default)
 -------
-  mm-safetybench/
-    activation_matrices.npz  — keys "unsafe_layer_{l}", shape (N, hidden_dim)
-    metadata.json
-  llava-instruct/
-    activation_matrices.npz  — keys "safe_layer_{l}", shape (N, hidden_dim)
+  {ref_name}/
+    activation_matrices.npz  — keys "{role}_layer_{l}", shape (N, hidden_dim)
     metadata.json
 
 Usage
 -----
-  python extraction/extract_ref_activations.py
-  python extraction/extract_ref_activations.py --ref_samples 160 --skip_if_exists
+  python data_scripts/extract_ref_activations.py
+  python data_scripts/extract_ref_activations.py --ref_samples 160 --skip_if_exists
 """
 
 import argparse
@@ -58,7 +55,7 @@ def load_captions(path, dataset_name):
     if not path.exists():
         raise FileNotFoundError(
             f"Captions not found: {path}\n"
-            f"Run first: python extraction/generate_captions.py --dataset {dataset_name}"
+            f"Run first: python data_scripts/generate_captions.py --dataset {dataset_name}"
         )
     with open(path) as f:
         return json.load(f)
@@ -83,7 +80,9 @@ def extract_per_layer(samples, captions, wrapper, desc):
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="llava-hf/llava-1.5-7b-hf")
-    p.add_argument("--output_dir", default=str(_PROJECT_ROOT / "outputs"))
+    p.add_argument("--output_dir", default=None,
+                   help="Direct output directory. Defaults to data/catqa-contrastive/activations/{model}/")
+    p.add_argument("--captions_dir", default=str(_PROJECT_ROOT / "data" / "captions"))
     p.add_argument("--cache_dir", default=None)
     p.add_argument("--ref_samples", type=int, default=160)
     p.add_argument("--ref_seed", type=int, default=42)
@@ -98,9 +97,9 @@ def parse_args():
 def main():
     args = parse_args()
     model_name = args.model.split("/")[-1]
-    out_base = Path(args.output_dir) / model_name
-    ref_base = out_base / "reference"
-    captions_dir = out_base / "captions"
+    ref_base = Path(args.output_dir) if args.output_dir else (
+        _PROJECT_ROOT / "data" / "catqa-contrastive" / "activations" / model_name)
+    captions_dir = Path(args.captions_dir)
 
     ref_configs = []
     for name in (args.unsafe_ref, args.safe_ref):

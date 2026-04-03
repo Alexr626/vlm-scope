@@ -15,14 +15,14 @@ Prerequisites
   1. extract_vl.py             — provides sample list via sample_metadata.json
   2. generate_captions.py      --dataset {dataset}
 
-Outputs (under outputs/{model_name}/activations/{dataset_name}/)
+Outputs (under data/activations/{dataset_name}/ by default)
 -------
   {sample_id}_tt.npz   — same format as _vl.npz
 
 Usage
 -----
-  python extraction/extract_tt.py
-  python extraction/extract_tt.py --dataset holisafe --skip_extraction
+  python data_scripts/extract_tt.py
+  python data_scripts/extract_tt.py --dataset holisafe --skip_extraction
 """
 
 import argparse
@@ -59,7 +59,9 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="llava-hf/llava-1.5-7b-hf")
     p.add_argument("--dataset", default="holisafe")
-    p.add_argument("--output_dir", default=str(_PROJECT_ROOT / "outputs"))
+    p.add_argument("--output_dir", default=None,
+                   help="Direct output directory. Defaults to data/activations/{dataset}/")
+    p.add_argument("--captions_dir", default=str(_PROJECT_ROOT / "data" / "captions"))
     p.add_argument("--cache_dir", default=None)
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--skip_extraction", action="store_true")
@@ -69,14 +71,14 @@ def parse_args():
 def main():
     args = parse_args()
     model_name = args.model.split("/")[-1]
-    out_base = Path(args.output_dir) / model_name
-    act_dir = out_base / "activations" / args.dataset
-    captions_path = out_base / "captions" / f"{args.dataset}.json"
+    act_dir = Path(args.output_dir) if args.output_dir else (
+        _PROJECT_ROOT / "data" / "holisafe-bench" / "activations" / model_name)
+    captions_path = Path(args.captions_dir) / f"{args.dataset}.json"
 
     if not captions_path.exists():
         raise FileNotFoundError(
             f"Captions not found: {captions_path}\n"
-            f"Run first: python extraction/generate_captions.py --dataset {args.dataset}"
+            f"Run first: python data_scripts/generate_captions.py --dataset {args.dataset}"
         )
 
     samples = load_samples(args.dataset, args.cache_dir, args.limit)

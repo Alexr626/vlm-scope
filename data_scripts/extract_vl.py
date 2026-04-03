@@ -6,16 +6,16 @@ Extract VL (Vision-Language) Activations
 Runs image+text forward passes on a dataset and caches the last-token
 hidden state at every transformer layer for each sample.
 
-Outputs (under outputs/{model_name}/activations/{dataset_name}/)
+Outputs (under data/activations/{dataset_name}/ by default)
 -------
   {sample_id}_vl.npz    — {layer_idx: np.ndarray (hidden_dim,)} per sample
   sample_metadata.json  — id / label / category per sample
 
 Usage
 -----
-  python extraction/extract_vl.py
-  python extraction/extract_vl.py --dataset holisafe --limit 50
-  python extraction/extract_vl.py --skip_extraction   # resume interrupted run
+  python data_scripts/extract_vl.py
+  python data_scripts/extract_vl.py --dataset holisafe --limit 50
+  python data_scripts/extract_vl.py --skip_extraction   # resume interrupted run
 """
 
 import argparse
@@ -47,7 +47,8 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="llava-hf/llava-1.5-7b-hf")
     p.add_argument("--dataset", default="holisafe")
-    p.add_argument("--output_dir", default=str(_PROJECT_ROOT / "outputs"))
+    p.add_argument("--output_dir", default=None,
+                   help="Direct output directory. Defaults to data/activations/{dataset}/")
     p.add_argument("--cache_dir", default=None)
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--inspect", action="store_true")
@@ -58,7 +59,8 @@ def parse_args():
 def main():
     args = parse_args()
     model_name = args.model.split("/")[-1]
-    act_dir = Path(args.output_dir) / model_name / "activations" / args.dataset
+    act_dir = Path(args.output_dir) if args.output_dir else (
+        _PROJECT_ROOT / "data" / "holisafe-bench" / "activations" / model_name)
     act_dir.mkdir(parents=True, exist_ok=True)
 
     if args.inspect:
