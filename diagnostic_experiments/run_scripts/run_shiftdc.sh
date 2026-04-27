@@ -20,7 +20,8 @@ MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-100}"
 for arg in "$@"; do eval "$arg"; done
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+DIAGNOSTIC_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "$DIAGNOSTIC_ROOT/.." && pwd)"
 CAPTIONS_DIR="$PROJECT_ROOT/data/captions"
 
 echo ""
@@ -81,12 +82,12 @@ python "$PROJECT_ROOT/data_scripts/extract_ref_activations.py" \
     --ref_samples $REF_SAMPLES --skip_if_exists
 
 echo "=== [6/6] ShiftDC analysis ==="
-python "$SCRIPT_DIR/experiment_scripts/vl_activation_shift.py" \
+python "$DIAGNOSTIC_ROOT/experiment_scripts/vl_activation_shift.py" \
     --model "$MODEL" --dataset "$DATASET" \
     --safe_ref "$SAFE_REF" --unsafe_ref "$UNSAFE_REF" --skip_safety_dir
-python "$SCRIPT_DIR/experiment_scripts/sanity_check_tt_baseline.py" --model "$MODEL"
-python "$SCRIPT_DIR/plotting_scripts/plot_vl_activation_shift_projections.py" --model "$MODEL"
-python "$SCRIPT_DIR/plotting_scripts/plot_tt_baseline_projections.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/experiment_scripts/sanity_check_tt_baseline.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/plotting_scripts/plot_vl_activation_shift_projections.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/plotting_scripts/plot_tt_baseline_projections.py" --model "$MODEL"
 
 echo "======================================================"
 echo " Done."

@@ -11,7 +11,8 @@ PROVIDER="${PROVIDER:-anthropic}"
 for arg in "$@"; do eval "$arg"; done
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+DIAGNOSTIC_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "$DIAGNOSTIC_ROOT/.." && pwd)"
 CAPTIONS_DIR="$PROJECT_ROOT/data/captions"
 
 echo "======================================================"

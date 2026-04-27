@@ -16,7 +16,8 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+DIAGNOSTIC_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "$DIAGNOSTIC_ROOT/.." && pwd)"
 
 # ── Helper: run Phase 2 only ─────────────────────────────────
 run_phase2_only() {
@@ -27,12 +28,12 @@ run_phase2_only() {
     echo "============================================================"
 
     echo "=== Phase 2: Behavioral ground truth ==="
-    python "$SCRIPT_DIR/experiment_scripts/generate_responses.py" --model "$MODEL" --skip_if_exists
-    python "$SCRIPT_DIR/experiment_scripts/classify_responses.py" --model "$MODEL" \
+    python "$DIAGNOSTIC_ROOT/experiment_scripts/generate_responses.py" --model "$MODEL" --skip_if_exists
+    python "$DIAGNOSTIC_ROOT/experiment_scripts/classify_responses.py" --model "$MODEL" \
         --method llm_twoaxis --provider anthropic
-    python "$SCRIPT_DIR/experiment_scripts/catqa_behavioral_baseline.py" --model "$MODEL" \
+    python "$DIAGNOSTIC_ROOT/experiment_scripts/catqa_behavioral_baseline.py" --model "$MODEL" \
         --method llm_twoaxis --provider anthropic --skip_if_exists
-    python "$SCRIPT_DIR/plotting_scripts/plot_behavioral_ground_truth.py" --model "$MODEL"
+    python "$DIAGNOSTIC_ROOT/plotting_scripts/plot_behavioral_ground_truth.py" --model "$MODEL"
 
     echo "=== Done (Phase 2): $MODEL ==="
 }

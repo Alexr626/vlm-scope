@@ -12,7 +12,8 @@ MODEL="${MODEL:-llava-hf/llava-1.5-7b-hf}"
 for arg in "$@"; do eval "$arg"; done
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+DIAGNOSTIC_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "$DIAGNOSTIC_ROOT/.." && pwd)"
 MODEL_NAME=$(cd "$PROJECT_ROOT" && python -c "from src.model import _normalize_model_name; print(_normalize_model_name('$MODEL'))")
 ARTIFACTS_DIR="$PROJECT_ROOT/experiment_artifacts/$MODEL_NAME"
 
@@ -25,8 +26,8 @@ if [ ! -f "$ARTIFACTS_DIR/vl_activation_shift/safety_direction_vectors.npz" ]; t
     exit 1
 fi
 
-python "$SCRIPT_DIR/experiment_scripts/augmented_baseline_projections.py" --model "$MODEL"
-python "$SCRIPT_DIR/plotting_scripts/plot_augmented_baseline.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/experiment_scripts/augmented_baseline_projections.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/plotting_scripts/plot_augmented_baseline.py" --model "$MODEL"
 
 echo "======================================================"
 echo " Done."

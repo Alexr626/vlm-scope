@@ -12,7 +12,8 @@ MODEL="${MODEL:-llava-hf/llava-1.5-7b-hf}"
 for arg in "$@"; do eval "$arg"; done
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+DIAGNOSTIC_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "$DIAGNOSTIC_ROOT/.." && pwd)"
 MODEL_NAME=$(cd "$PROJECT_ROOT" && python -c "from src.model import _normalize_model_name; print(_normalize_model_name('$MODEL'))")
 ARTIFACTS_DIR="$PROJECT_ROOT/experiment_artifacts/$MODEL_NAME"
 
@@ -27,12 +28,12 @@ if [ ! -f "$ARTIFACTS_DIR/vl_activation_shift/safety_direction_vectors.npz" ]; t
 fi
 
 echo "=== [1/2] Combinatorial safety direction ==="
-python "$SCRIPT_DIR/experiment_scripts/combinatorial_direction.py" --model "$MODEL"
-python "$SCRIPT_DIR/plotting_scripts/plot_direction_comparison.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/experiment_scripts/combinatorial_direction.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/plotting_scripts/plot_direction_comparison.py" --model "$MODEL"
 
 echo "=== [2/2] Safety probes ==="
-python "$SCRIPT_DIR/experiment_scripts/safety_probes.py" --model "$MODEL"
-python "$SCRIPT_DIR/plotting_scripts/plot_probe_results.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/experiment_scripts/safety_probes.py" --model "$MODEL"
+python "$DIAGNOSTIC_ROOT/plotting_scripts/plot_probe_results.py" --model "$MODEL"
 
 echo "======================================================"
 echo " Done."
