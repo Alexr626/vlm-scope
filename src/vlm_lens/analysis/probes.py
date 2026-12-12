@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from typing import Any
@@ -80,13 +81,17 @@ def fit_layer_probes(
     standardize: bool = False,
 ) -> dict[int, LayerProbe]:
     """Fit one :class:`LayerProbe` per layer given ``{layer: (X_train, y_train)}``."""
+    lr_params = inspect.signature(LogisticRegression.__init__).parameters
+    reg_kwargs: dict[str, Any] = (
+        {"alpha": 1.0 / C} if "alpha" in lr_params else {"C": C}
+    )
     probes: dict[int, LayerProbe] = {}
     for layer, (X, y) in sorted(activations_by_layer.items()):
         X_arr = np.asarray(X, dtype=np.float32)
         y_arr = np.asarray(y)
         if len(X_arr) == 0 or len(np.unique(y_arr)) < 2:
             continue
-        clf = LogisticRegression(C=C, max_iter=max_iter, solver=solver)
+        clf = LogisticRegression(max_iter=max_iter, solver=solver, **reg_kwargs)
         estimator: Any = (
             Pipeline([("scaler", StandardScaler()), ("clf", clf)]) if standardize else clf
         )

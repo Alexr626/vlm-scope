@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from .attention import (
-    extract_cross_modal_attention,
     effective_visual_attention,
+    extract_cross_modal_attention,
     rank_heads_by_visual_attention,
 )
 from .directions import (
