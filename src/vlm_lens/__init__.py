@@ -2,6 +2,54 @@
 
 from __future__ import annotations
 
+from vlm_lens.analysis import (
+    LayerProbe,
+    ProbeMetrics,
+    compute_fdr,
+    cosine_similarity,
+    cosine_similarity_matrix,
+    cross_evaluate_probes,
+    effective_rank,
+    effective_visual_attention,
+    evaluate_layer_probes,
+    extract_cross_modal_attention,
+    extract_subspace,
+    fit_layer_probes,
+    is_paired_source,
+    joint_pca_direction,
+    mean_diff_direction,
+    modality_shift,
+    pairwise_difference_matrix,
+    pairwise_pca_direction,
+    principal_angles,
+    projection_magnitude,
+    rank_heads_by_visual_attention,
+    subspace_overlap,
+)
+from vlm_lens.hooks import (
+    COMPONENTS,
+    ResidualStore,
+    attention_knockout,
+    capture_activations,
+    capture_residual,
+    edit_residual,
+    forward_with_logits,
+    patch_activations,
+    recovery_rate,
+    resolve_token_ids,
+    token_probs,
+)
+from vlm_lens.io import (
+    ActivationCache,
+    cleanup_gpu,
+    get_last_token_activations,
+    load_activation_matrix,
+    load_json,
+    load_modality_shift_matrix,
+    load_npz,
+    save_json,
+    save_npz,
+)
 from vlm_lens.models import (
     SUPPORTED_MODELS,
     InternVL2Wrapper,
@@ -13,11 +61,20 @@ from vlm_lens.models import (
     get_internals,
     normalize_model_name,
 )
+from vlm_lens.steering import (
+    AdditiveSteering,
+    Intervention,
+    ProjectionAblation,
+    ReferenceShiftSteering,
+    SphericalSteering,
+    load_directions_npz,
+)
 
 __version__ = "0.2.0"
 
 __all__ = [
     "__version__",
+    # models
     "VLMWrapperBase",
     "LLaVAWrapper",
     "Qwen2VLWrapper",
@@ -27,4 +84,56 @@ __all__ = [
     "create_wrapper",
     "normalize_model_name",
     "SUPPORTED_MODELS",
+    # hooks
+    "ResidualStore",
+    "capture_residual",
+    "edit_residual",
+    "COMPONENTS",
+    "capture_activations",
+    "patch_activations",
+    "forward_with_logits",
+    "resolve_token_ids",
+    "token_probs",
+    "recovery_rate",
+    "attention_knockout",
+    # steering
+    "Intervention",
+    "AdditiveSteering",
+    "ProjectionAblation",
+    "ReferenceShiftSteering",
+    "SphericalSteering",
+    "load_directions_npz",
+    # analysis
+    "mean_diff_direction",
+    "joint_pca_direction",
+    "pairwise_pca_direction",
+    "modality_shift",
+    "cosine_similarity",
+    "projection_magnitude",
+    "is_paired_source",
+    "pairwise_difference_matrix",
+    "effective_rank",
+    "extract_subspace",
+    "principal_angles",
+    "subspace_overlap",
+    "compute_fdr",
+    "cosine_similarity_matrix",
+    "extract_cross_modal_attention",
+    "rank_heads_by_visual_attention",
+    "effective_visual_attention",
+    "ProbeMetrics",
+    "LayerProbe",
+    "fit_layer_probes",
+    "evaluate_layer_probes",
+    "cross_evaluate_probes",
+    # io
+    "ActivationCache",
+    "get_last_token_activations",
+    "load_activation_matrix",
+    "load_modality_shift_matrix",
+    "save_json",
+    "load_json",
+    "save_npz",
+    "load_npz",
+    "cleanup_gpu",
 ]
