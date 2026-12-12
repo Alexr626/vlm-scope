@@ -33,7 +33,7 @@ class InternVL2Wrapper(VLMWrapperBase):
 
     Uses a deterministic single 448x448 tile (256 visual tokens) so visual token
     spans remain fixed across samples. Requires ``trust_remote_code=True`` and
-    optional extras ``pip install 'vlm-lens[internvl]'``.
+    optional extras ``pip install 'vlm-scope[internvl]'``.
     """
 
     _IMG_START = "<img>"

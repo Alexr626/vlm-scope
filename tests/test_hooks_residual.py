@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 import torch
 
-from vlm_lens.hooks import capture_residual, edit_residual
-from vlm_lens.models import get_internals
+from vlm_scope.hooks import capture_residual, edit_residual
+from vlm_scope.models import get_internals
 
 
 def test_capture_residual_sites_and_positions(synthetic_wrapper, red_image):

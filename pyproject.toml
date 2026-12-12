@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vlm-lens"
+name = "vlm-scope"
 version = "0.2.0"
 description = "Mechanistic interpretability toolkit for Vision-Language Models: unified internals, residual/patching/attention hooks, activation steering, and representation analysis."
 readme = "README.md"
@@ -66,9 +66,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Alexr626/VLM_Safety"
-Repository = "https://github.com/Alexr626/VLM_Safety"
-Issues = "https://github.com/Alexr626/VLM_Safety/issues"
+Homepage = "https://github.com/Alexr626/vlm-scope"
+Repository = "https://github.com/Alexr626/vlm-scope"
+Issues = "https://github.com/Alexr626/vlm-scope/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

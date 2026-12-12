@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import torch
 
-from vlm_lens.hooks.residual import PositionSpec, edit_residual
+from vlm_scope.hooks.residual import PositionSpec, edit_residual
 
 from .base import Intervention, normalize_directions
 

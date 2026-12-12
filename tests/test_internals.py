@@ -19,7 +19,7 @@ from conftest import (
     VISION_END_ID,
     VISION_START_ID,
 )
-from vlm_lens.models import (
+from vlm_scope.models import (
     InternVL2Wrapper,
     LLaVAWrapper,
     Qwen2VLWrapper,
@@ -27,7 +27,7 @@ from vlm_lens.models import (
     get_internals,
     normalize_model_name,
 )
-from vlm_lens.models.llava import pad_image_to_square
+from vlm_scope.models.llava import pad_image_to_square
 
 
 def test_dual_layout_resolution(dual_layout_shells):

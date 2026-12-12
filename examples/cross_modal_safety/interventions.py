@@ -1,4 +1,4 @@
-"""Safety defense interventions built directly on ``vlm_lens.steering``."""
+"""Safety defense interventions built directly on ``vlm_scope.steering``."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 
 from PIL import Image
 
-from vlm_lens import (
+from vlm_scope import (
     Intervention,
     ReferenceShiftSteering,
     load_directions_npz,
@@ -67,7 +67,7 @@ class AdaShieldSIntervention(Intervention):
 
 
 class CompSafetyShiftIntervention(ReferenceShiftSteering):
-    """Thin case-study wrapper over :class:`vlm_lens.ReferenceShiftSteering`.
+    """Thin case-study wrapper over :class:`vlm_scope.ReferenceShiftSteering`.
 
     Loads compositional safety direction vectors ``c^l`` (stored in 1-based
     ``hidden_states`` index space) and formats captions into the text-only

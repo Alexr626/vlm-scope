@@ -27,7 +27,7 @@ def normalize_model_name(model_id: str) -> str:
 
 
 class VLMWrapperBase(ABC):
-    """Common interface for multimodal model wrappers used by ``vlm_lens``."""
+    """Common interface for multimodal model wrappers used by ``vlm_scope``."""
 
     def __init__(
         self,
@@ -71,7 +71,7 @@ class VLMWrapperBase(ABC):
 
     @property
     def internals(self):
-        """Return a :class:`~vlm_lens.models.ModelInternals` view of this model."""
+        """Return a :class:`~vlm_scope.models.ModelInternals` view of this model."""
         from .internals import get_internals
 
         return get_internals(self)

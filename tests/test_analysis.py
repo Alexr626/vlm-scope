@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import torch
 
-from vlm_lens.analysis import (
+from vlm_scope.analysis import (
     compute_fdr,
     cosine_similarity,
     cosine_similarity_matrix,

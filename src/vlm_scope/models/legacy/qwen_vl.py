@@ -1,6 +1,6 @@
 """Legacy Tier 2 clean-room wrapper for Qwen/Qwen-VL-Chat.
 
-Requires ``trust_remote_code=True`` and optional extras ``pip install 'vlm-lens[legacy]'``.
+Requires ``trust_remote_code=True`` and optional extras ``pip install 'vlm-scope[legacy]'``.
 """
 
 from __future__ import annotations

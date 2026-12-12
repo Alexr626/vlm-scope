@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unified FCCT causal mediation on MSSBench (image-swap) and SIUO (text-swap).
 
-Built directly on ``vlm_lens.hooks`` (``capture_activations``, ``patch_activations``,
+Built directly on ``vlm_scope.hooks`` (``capture_activations``, ``patch_activations``,
 ``forward_with_logits``, ``resolve_token_ids``, ``token_probs``, ``recovery_rate``).
 """
 
@@ -23,7 +23,7 @@ if str(_HERE) not in sys.path:
 
 from benchmarks import load_mssbench, load_siuo  # noqa: E402
 
-from vlm_lens import (  # noqa: E402
+from vlm_scope import (  # noqa: E402
     COMPONENTS,
     capture_activations,
     create_wrapper,

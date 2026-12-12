@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Estimate compositional safety directions ``c^l`` and cross-direction cosine matrices.
 
-Uses ``vlm_lens.analysis`` (``joint_pca_direction``, ``pairwise_pca_direction``,
+Uses ``vlm_scope.analysis`` (``joint_pca_direction``, ``pairwise_pca_direction``,
 ``effective_rank``, ``extract_subspace``, ``subspace_overlap``, ``cosine_similarity_matrix``).
 """
 
@@ -25,7 +25,7 @@ from benchmarks import (  # noqa: E402
     mssbench_pair_key,
 )
 
-from vlm_lens import (  # noqa: E402
+from vlm_scope import (  # noqa: E402
     ActivationCache,
     cosine_similarity,
     cosine_similarity_matrix,

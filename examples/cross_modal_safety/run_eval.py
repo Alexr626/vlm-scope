@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jailbreak defense evaluation runner using ``vlm_lens.models`` and ``vlm_lens.steering``.
+"""Jailbreak defense evaluation runner using ``vlm_scope.models`` and ``vlm_scope.steering``.
 
 Evaluates ``vanilla``, ``comp_safety_shift`` (expanded per ``--comp_safety_sources``),
 and ``adashield_s`` across MM-SafetyBench, FigStep, and MSSBench (respecting the
@@ -21,7 +21,7 @@ from benchmarks import load_figstep, load_mm_safetybench, load_mssbench  # noqa:
 from classifiers import compute_asr_records, is_refusal_keyword  # noqa: E402
 from interventions import get_intervention  # noqa: E402
 
-from vlm_lens import (  # noqa: E402
+from vlm_scope import (  # noqa: E402
     cleanup_gpu,
     create_wrapper,
     load_json,

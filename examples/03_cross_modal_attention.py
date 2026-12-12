@@ -11,7 +11,7 @@ import argparse
 
 from PIL import Image
 
-from vlm_lens import (
+from vlm_scope import (
     attention_knockout,
     create_wrapper,
     effective_visual_attention,

@@ -1,7 +1,7 @@
 """FCCT-style activation capture, patching, logit inspection, and recovery metrics.
 
 Works uniformly across all Tier 1 and legacy VLMs (and synthetic PyTorch fixtures)
-via :class:`~vlm_lens.models.ModelInternals`, supporting the three standard
+via :class:`~vlm_scope.models.ModelInternals`, supporting the three standard
 transformer decomposition components:
   - ``"residual"`` (alias ``"hidden_state"``): block output after residual add
   - ``"attn"``: self-attention submodule output (pre-residual-add)
@@ -17,8 +17,8 @@ from typing import Any
 import torch
 from PIL import Image
 
-from vlm_lens.models.base import VLMWrapperBase
-from vlm_lens.models.internals import ModelInternals, get_internals
+from vlm_scope.models.base import VLMWrapperBase
+from vlm_scope.models.internals import ModelInternals, get_internals
 
 from .residual import (
     PositionSpec,

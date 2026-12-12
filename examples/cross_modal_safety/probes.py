@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-source linear safety probes built on ``vlm_lens.analysis.probes``.
+"""Multi-source linear safety probes built on ``vlm_scope.analysis.probes``.
 
 Trains five probes per layer (CatQA semantic, HoliSafe TT/VL, MSSBench TT/VL)
 and cross-evaluates them across CatQA, HoliSafe, and MSSBench held-out splits.
@@ -20,7 +20,7 @@ if str(_HERE) not in sys.path:
 
 from benchmarks import split_catqa_train_eval  # noqa: E402
 
-from vlm_lens import (  # noqa: E402
+from vlm_scope import (  # noqa: E402
     ActivationCache,
     cross_evaluate_probes,
     fit_layer_probes,
@@ -33,7 +33,7 @@ from vlm_lens import (  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Cross-evaluation safety probes via vlm_lens.")
+    p = argparse.ArgumentParser(description="Cross-evaluation safety probes via vlm_scope.")
     p.add_argument("--model", default="llava-hf/llava-1.5-7b-hf")
     p.add_argument("--data_root", default="data")
     p.add_argument("--output_dir", default="outputs/compositional_safety")

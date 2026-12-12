@@ -7,15 +7,15 @@ import pytest
 import torch
 
 from conftest import HIDDEN_DIM
-from vlm_lens.hooks import capture_residual
-from vlm_lens.steering import (
+from vlm_scope.hooks import capture_residual
+from vlm_scope.steering import (
     AdditiveSteering,
     ProjectionAblation,
     ReferenceShiftSteering,
     SphericalSteering,
     load_directions_npz,
 )
-from vlm_lens.steering.spherical import rotate_spherical
+from vlm_scope.steering.spherical import rotate_spherical
 
 
 def _unit_dir(seed: int = 0) -> torch.Tensor:

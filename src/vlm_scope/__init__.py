@@ -1,8 +1,8 @@
-"""vlm_lens: Mechanistic interpretability toolkit for Vision-Language Models."""
+"""vlm_scope: Mechanistic interpretability toolkit for Vision-Language Models."""
 
 from __future__ import annotations
 
-from vlm_lens.analysis import (
+from vlm_scope.analysis import (
     LayerProbe,
     ProbeMetrics,
     compute_fdr,
@@ -26,7 +26,7 @@ from vlm_lens.analysis import (
     rank_heads_by_visual_attention,
     subspace_overlap,
 )
-from vlm_lens.hooks import (
+from vlm_scope.hooks import (
     COMPONENTS,
     ResidualStore,
     attention_knockout,
@@ -39,7 +39,7 @@ from vlm_lens.hooks import (
     resolve_token_ids,
     token_probs,
 )
-from vlm_lens.io import (
+from vlm_scope.io import (
     ActivationCache,
     cleanup_gpu,
     get_last_token_activations,
@@ -50,7 +50,7 @@ from vlm_lens.io import (
     save_json,
     save_npz,
 )
-from vlm_lens.models import (
+from vlm_scope.models import (
     SUPPORTED_MODELS,
     InternVL2Wrapper,
     LLaVAWrapper,
@@ -61,7 +61,7 @@ from vlm_lens.models import (
     get_internals,
     normalize_model_name,
 )
-from vlm_lens.steering import (
+from vlm_scope.steering import (
     AdditiveSteering,
     Intervention,
     ProjectionAblation,

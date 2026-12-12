@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from vlm_lens import (
+from vlm_scope import (
     compute_fdr,
     cosine_similarity,
     cross_evaluate_probes,

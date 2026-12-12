@@ -19,7 +19,7 @@ from typing import Any
 
 import torch
 
-from vlm_lens.models.internals import get_internals
+from vlm_scope.models.internals import get_internals
 
 _VALID_SITES = ("input", "normed", "output")
 _VALID_SCHEDULES = ("all", "prefill", "decode")

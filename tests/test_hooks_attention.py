@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 import torch
 
-from vlm_lens.hooks import attention_knockout
-from vlm_lens.models import get_internals
+from vlm_scope.hooks import attention_knockout
+from vlm_scope.models import get_internals
 
 
 def test_attention_knockout_zeros_targeted_edges_and_preserves_rest(synthetic_wrapper, red_image):

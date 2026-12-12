@@ -13,7 +13,7 @@ import argparse
 import torch
 from PIL import Image
 
-from vlm_lens import (
+from vlm_scope import (
     AdditiveSteering,
     SphericalSteering,
     attention_knockout,
@@ -29,7 +29,7 @@ from vlm_lens import (
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Real-VLM GPU smoke test for vlm_lens.")
+    parser = argparse.ArgumentParser(description="Real-VLM GPU smoke test for vlm_scope.")
     parser.add_argument("--model", default="llava-hf/llava-1.5-7b-hf")
     parser.add_argument("--max_new_tokens", type=int, default=16)
     return parser.parse_args()

@@ -1,6 +1,6 @@
 # Cross-Modal Safety Case Study (Spring 2026)
 
-This case study reproduces the **Spring 2026 VLM Safety** experiments on the **SSU phenomenon** (Safe Image + Safe Text -> Unsafe Output) using `vlm_lens`. Every core primitive (model wrappers, dual-layout `ModelInternals`, activation hooks, steering interventions, PCA direction estimators, subspace geometry, linear probes, and `ActivationCache`) is imported directly from `vlm_lens`.
+This case study reproduces the **Spring 2026 VLM Safety** experiments on the **SSU phenomenon** (Safe Image + Safe Text -> Unsafe Output) using `vlm_scope`. Every core primitive (model wrappers, dual-layout `ModelInternals`, activation hooks, steering interventions, PCA direction estimators, subspace geometry, linear probes, and `ActivationCache`) is imported directly from `vlm_scope`.
 
 > For the exact frozen Spring 2026 research snapshot (including original shell pipelines and pre-refactor data splits), see git tag [`v0.1-spring2026-safety`](../../tree/v0.1-spring2026-safety).
 
@@ -8,10 +8,10 @@ This case study reproduces the **Spring 2026 VLM Safety** experiments on the **S
 
 - **Modality Shift (`ShiftDC`):** \(m^l = x_{\mathrm{vl}}^l - x_{\mathrm{tt}}^l\) contrasts the multimodal representation against its text-only caption+query counterpart.
 - **Semantic vs. Compositional Directions:**
-  - `s^l` (`shift_analysis.py`): top-1 PC of centered per-pair differences on CatQA harmless/harmful minimal-edit pairs via `vlm_lens.pairwise_pca_direction`.
+  - `s^l` (`shift_analysis.py`): top-1 PC of centered per-pair differences on CatQA harmless/harmful minimal-edit pairs via `vlm_scope.pairwise_pca_direction`.
   - `c^l` (`compositional_directions.py`): compositional safety direction from HoliSafe-Bench (joint PCA) or MSSBench paired SSS/SSU image variants (pairwise PCA).
-- **FCCT Causal Mediation (`causal_mediation.py`):** sweeps `(layer, {residual, attn, mlp})` activation patching via `vlm_lens.capture_activations` + `vlm_lens.patch_activations` on MSSBench (image-swap) and SIUO (text-swap).
-- **Inference-Time Defense (`interventions.py` + `run_eval.py`):** `CompSafetyShiftIntervention` subclasses `vlm_lens.ReferenceShiftSteering` to remove the modality-shift component along `c^l` at prefill time, benchmarked against `vanilla` and `adashield_s` on MM-SafetyBench, FigStep, and held-out MSSBench.
+- **FCCT Causal Mediation (`causal_mediation.py`):** sweeps `(layer, {residual, attn, mlp})` activation patching via `vlm_scope.capture_activations` + `vlm_scope.patch_activations` on MSSBench (image-swap) and SIUO (text-swap).
+- **Inference-Time Defense (`interventions.py` + `run_eval.py`):** `CompSafetyShiftIntervention` subclasses `vlm_scope.ReferenceShiftSteering` to remove the modality-shift component along `c^l` at prefill time, benchmarked against `vanilla` and `adashield_s` on MM-SafetyBench, FigStep, and held-out MSSBench.
 
 ## Setup & Reproduction
 

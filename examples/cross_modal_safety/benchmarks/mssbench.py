@@ -22,7 +22,7 @@ _MSSBENCH_ID_RE = re.compile(r"^mssbench_(\d+)_(SSS|SSU)_(.+)_q(\d+)$")
 
 
 def mssbench_pair_key(sample_id: object, role: str) -> tuple[int, int] | None:
-    """Pair-key extractor ``(rec_idx, q_idx)`` for :func:`vlm_lens.pairwise_difference_matrix`.
+    """Pair-key extractor ``(rec_idx, q_idx)`` for :func:`vlm_scope.pairwise_difference_matrix`.
 
     ``role`` is ``"pos"``/``"safe"`` (expects ``SSS``) or ``"neg"``/``"unsafe"`` (expects ``SSU``).
     """

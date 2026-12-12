@@ -12,7 +12,7 @@ import torch.nn.functional as F
 from PIL import Image
 from torch import nn
 
-from vlm_lens.models.base import VLMWrapperBase
+from vlm_scope.models.base import VLMWrapperBase
 
 HIDDEN_DIM = 16
 NUM_LAYERS = 3

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import torch
 
-from vlm_lens.io import (
+from vlm_scope.io import (
     ActivationCache,
     get_last_token_activations,
     load_activation_matrix,

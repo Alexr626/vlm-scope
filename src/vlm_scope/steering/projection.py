@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from vlm_lens.hooks.residual import PositionSpec, capture_residual, edit_residual
+from vlm_scope.hooks.residual import PositionSpec, capture_residual, edit_residual
 
 from .base import Intervention, normalize_directions
 

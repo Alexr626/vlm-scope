@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ShiftDC modality-shift analysis using ``vlm_lens.analysis`` and ``vlm_lens.io``.
+"""ShiftDC modality-shift analysis using ``vlm_scope.analysis`` and ``vlm_scope.io``.
 
 Computes:
   1. Per-layer semantic safety direction ``s^l`` via pairwise PCA on CatQA
@@ -27,7 +27,7 @@ if str(_HERE) not in sys.path:
 
 from benchmarks import filter_holisafe_subsets, load_holisafe  # noqa: E402
 
-from vlm_lens import (  # noqa: E402
+from vlm_scope import (  # noqa: E402
     ActivationCache,
     cosine_similarity,
     joint_pca_direction,

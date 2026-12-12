@@ -14,7 +14,7 @@ import argparse
 
 from PIL import Image
 
-from vlm_lens import (
+from vlm_scope import (
     COMPONENTS,
     capture_activations,
     create_wrapper,

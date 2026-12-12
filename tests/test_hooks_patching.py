@@ -7,7 +7,7 @@ import math
 import pytest
 import torch
 
-from vlm_lens.hooks import (
+from vlm_scope.hooks import (
     COMPONENTS,
     capture_activations,
     forward_with_logits,

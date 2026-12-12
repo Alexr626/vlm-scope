@@ -12,7 +12,7 @@ def main() -> None:
     try:
         from huggingface_hub import snapshot_download
     except ImportError as exc:
-        print(f"huggingface_hub is required (pip install 'vlm-lens[examples]'): {exc}", file=sys.stderr)
+        print(f"huggingface_hub is required (pip install 'vlm-scope[examples]'): {exc}", file=sys.stderr)
         sys.exit(1)
 
     dest = Path("data/siuo")
